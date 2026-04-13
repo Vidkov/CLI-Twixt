@@ -1,0 +1,15 @@
+CC = gcc
+CFLAGS = -Wall -Wextra -O2 -Iinclude
+
+SRC = src/main.c src/Board.c src/Win.c
+OBJS = $(SRC:.c=.o)
+
+twixt: $(OBJS)
+	$(CC) $(CFLAGS) -o twixt $(OBJS)
+
+src/%.o: src/%.c
+	$(CC) $(CFLAGS) -c $< -o $@
+
+clean:
+	rm -f src/*.o twixt
+
